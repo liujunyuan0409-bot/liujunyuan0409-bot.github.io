@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>达人审核助手案例</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display+SC:wght@400;700&display=swap">
+<style>
+
+:root{
+  --paper:#fbf9f6; --ink:#141012; --ink2:#3d3538; --muted:#857a7e; --line:#e3ddd8; --line2:#141012;
+  --soft:#f3efea; --soft2:#ebe4dd;
+  --red:#60092a; --red-soft:#f6eaed; --wine:#60092a; --on-wine:#fbf9f6; --wine-line:#d4aab6;
+  --f-cn:"Source Han Sans CN","思源黑体 CN","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --f-serif:"BuMing","不明体","Source Han Serif CN","思源宋体 CN","Noto Serif SC","Songti SC",serif;
+  --f-en:"Playfair Display SC","Playfair Display",Georgia,serif;
+  --f-disp:"Playfair Display",Georgia,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#120f10; --ink:#f2eeef; --ink2:#cfcfcf; --muted:#8c8c8c; --line:#2c2c2c; --line2:#f2f2f2;
+  --soft:#1a1618; --soft2:#241e21; --red:#e9a2b5; --red-soft:#2c141c; --wine:#8f2a4b; --on-wine:#fbf9f6; --wine-line:#5e2a3b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#120f10; --ink:#f2eeef; --ink2:#cfcfcf; --muted:#8c8c8c; --line:#2c2c2c; --line2:#f2f2f2;
+  --soft:#1a1618; --soft2:#241e21; --red:#e9a2b5; --red-soft:#2c141c; --wine:#8f2a4b; --on-wine:#fbf9f6; --wine-line:#5e2a3b; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 15px/1.8 var(--f-cn);
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px));
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+.en{font-family:var(--f-en)}
+b,strong{font-weight:500}
+
+/* 顶部页眉条 */
+.strip{display:grid;grid-template-columns:1fr 2fr auto;gap:16px;align-items:end;padding:22px 0 10px;border-bottom:1px solid var(--line2);
+  font:500 11px/1.4 var(--f-en);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);position:sticky;top:0;background:var(--paper);z-index:5}
+.strip nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.strip nav a{color:var(--muted);text-decoration:none}
+.strip nav a:hover,.strip nav a:focus-visible{color:var(--ink);outline:none}
+@media (max-width:760px){.strip{grid-template-columns:1fr auto}.strip nav{display:none}}
+
+/* 封面 */
+.cover{padding:72px 0 56px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:40px;align-items:end}
+@media (max-width:760px){.cover{grid-template-columns:minmax(0,1fr);padding-top:48px}}
+.logo{width:230px;max-width:60vw;display:block;margin-bottom:44px}
+.logo img{width:100%;display:block}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo img,:root:not([data-theme="light"]) .icon-img{filter:invert(1)}}
+:root[data-theme="dark"] .logo img,:root[data-theme="dark"] .icon-img{filter:invert(1)}
+.cover .kicker{font:400 13px/1 var(--f-en);letter-spacing:.18em;color:var(--wine)}
+h1{font:600 clamp(32px,5vw,52px)/1.2 var(--f-serif);letter-spacing:.03em;margin:14px 0 6px}
+.cover .h1en{font:italic 400 clamp(18px,2.4vw,26px)/1.3 var(--f-disp);color:var(--wine)}
+.cover .lede{max-width:56ch;margin:22px 0 0;color:var(--ink2)}
+.cover dl{margin:0;display:grid;gap:12px;font-size:13px}
+.cover dt{font:500 10.5px/1 var(--f-en);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.cover dd{margin:4px 0 0}
+.icon-img{width:64px;margin-bottom:18px;opacity:.9}
+
+/* 章节：左标签右内容 */
+section{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;padding:56px 0;border-bottom:1px solid var(--line)}
+@media (max-width:860px){section{grid-template-columns:minmax(0,1fr);gap:16px;padding:44px 0}}
+.label .no{font:400 52px/1 var(--f-disp);color:var(--wine)}
+.label h2{font:600 21px/1.35 var(--f-serif);margin:14px 0 2px}
+.label .h2en{font:italic 400 14px/1.3 var(--f-disp);color:var(--muted)}
+.label .note{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.7}
+@media (min-width:861px){.label{position:sticky;top:76px;align-self:start}}
+.body{min-width:0}
+.body > *:first-child{margin-top:0}
+h3{font:600 17px/1.4 var(--f-serif);margin:36px 0 10px;padding-top:14px;border-top:1px solid var(--line2);display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+h3 .en{font:400 11px/1 var(--f-en);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h3:first-child{margin-top:0}
+p{margin:8px 0;max-width:70ch}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+ul,ol{margin:8px 0;padding-left:1.2em;max-width:70ch}
+li{margin:4px 0}
+
+/* 需求卡片 */
+.req{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line2);border-left:1px solid var(--line)}
+@media (max-width:640px){.req{grid-template-columns:minmax(0,1fr)}}
+.req article{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 20px 20px;min-width:0}
+.req .id{font:500 11px/1 var(--f-en);letter-spacing:.14em;color:var(--muted)}
+.req h4{font:600 16.5px/1.45 var(--f-serif);margin:8px 0 10px}
+.req .k{font:500 11px/1 var(--f-cn);color:var(--muted);letter-spacing:.08em;margin-top:12px}
+.req p{margin:4px 0 0;font-size:14px}
+q{quotes:"「" "」"}
+.verdict{display:inline-block;font:500 12px/1 var(--f-cn);padding:5px 9px;border:1px solid var(--ink);margin-top:14px}
+.verdict{border-color:var(--wine);color:var(--wine)}
+.verdict.fill{background:var(--wine);color:var(--on-wine)}
+
+.keyline{border-left:3px solid var(--wine);padding:4px 0 4px 18px;margin:24px 0}
+.keyline p{max-width:66ch}
+.keyline .t{font:600 16px/1.5 var(--f-serif);margin-bottom:4px}
+
+/* 流程条 */
+.flow-wrap{overflow-x:auto;margin:8px 0 6px}
+.flow{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));min-width:720px;border-top:1px solid var(--line2)}
+.flow .s{min-width:0;padding:12px 8px 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;line-height:1.45}
+.flow .s:first-child{border-left:1px solid var(--line)}
+.flow .s .n{display:block;font:400 24px/1 var(--f-disp);margin-bottom:6px}
+.flow .s.hot{background:var(--wine);color:var(--on-wine);border-color:var(--wine)}
+.flow .s.hot{border-right-color:rgba(255,255,255,.28)}
+.flow .s.hot .tag{display:block;font:500 10.5px/1 var(--f-en);letter-spacing:.1em;margin-top:6px;opacity:.75}
+.flow-cap{font-size:12px;color:var(--muted)}
+
+/* 表格 */
+.tbl{overflow-x:auto;margin:12px 0;border-top:1px solid var(--line2)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.65}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{font:500 11px/1.3 var(--f-cn);color:var(--muted);letter-spacing:.06em;white-space:nowrap}
+td:first-child,th:first-child{padding-left:0}
+.tbl.wide td:first-child{min-width:132px}
+.tbl.wide table{min-width:720px}
+tr.grp td{font:500 11px/1 var(--f-en);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:22px;border-bottom:1px solid var(--line2)}
+tr.human td{background:var(--red-soft)}
+tr.human td:first-child{box-shadow:inset 3px 0 0 var(--red);padding-left:12px}
+td .q{display:inline-block;font:500 11px/1 var(--f-cn);color:var(--on-wine);background:var(--wine);padding:4px 7px;margin-right:6px}
+
+/* 状态标记 */
+.st{display:inline-flex;align-items:center;gap:6px;font:500 12.5px/1 var(--f-cn);white-space:nowrap}
+.st::before{content:"";width:9px;height:9px;border-radius:50%;flex:none}
+.st.ok::before{background:var(--ink)}
+.st.part::before{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);border:1px solid var(--ink)}
+.st.hand{color:var(--red)}
+.st.hand::before{border:1.5px solid var(--red);background:transparent}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;color:var(--muted);margin:6px 0 4px}
+
+/* 框架图 */
+.arch{overflow-x:auto;margin:14px 0 6px}
+.arch-inner{min-width:740px;display:grid;gap:8px}
+.layer{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:stretch}
+.layer .lab{font:500 11px/1.4 var(--f-cn);letter-spacing:.08em;color:var(--muted);display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line2);padding-right:10px}
+.layer .lab .en{font:400 10px/1.3 var(--f-en);letter-spacing:.12em;text-transform:uppercase}
+.lane{display:grid;gap:8px}
+.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.box{border:1px solid var(--line);padding:11px 12px;font-size:12.5px;line-height:1.55;background:var(--paper)}
+.box b{display:block;font:600 14px/1.4 var(--f-serif);margin-bottom:3px}
+.box.ai{background:var(--wine);color:var(--on-wine);border-color:var(--wine)}
+.box.ai small{opacity:.75}
+.box.human{background:var(--soft)}
+.box.loop{border:1px dashed var(--wine)}
+.box.decide{background:var(--red-soft);border-color:var(--wine-line)}
+.box.base{background:var(--soft2);border-color:var(--soft2)}
+.arrow{text-align:center;font:300 14px/1 var(--f-en);color:var(--muted);letter-spacing:.3em}
+
+/* 只能靠人：重点 */
+.alarm{border:1.5px solid var(--red);margin:22px 0;padding:20px 22px}
+.alarm .t{font:600 17px/1.4 var(--f-serif);color:var(--red);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.alarm .t .en{font:500 10.5px/1 var(--f-en);letter-spacing:.14em;text-transform:uppercase}
+.alarm ol{margin:12px 0 4px;max-width:none}
+.alarm li{margin:8px 0}
+.alarm .how{display:block;font-size:13px;color:var(--ink2)}
+
+.risk{background:var(--soft);padding:16px 18px;margin:16px 0;font-size:13.5px}
+.risk .t{font:600 14.5px/1.4 var(--f-serif);margin-bottom:4px}
+
+.bounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line2);margin-top:12px}
+@media (max-width:700px){.bounds{grid-template-columns:minmax(0,1fr)}}
+.bounds div{padding:14px 16px 10px 0;border-bottom:1px solid var(--line)}
+.bounds h4{font:600 15px/1.4 var(--f-serif);margin:0 0 6px}
+.bounds ul{font-size:13.5px;padding-left:1.1em}
+
+/* 时间线 */
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line2);border-left:1px solid var(--line)}
+@media (max-width:820px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.tl{grid-template-columns:minmax(0,1fr)}}
+.tl > div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 16px 18px;min-width:0}
+.tl .w{font:400 34px/1 var(--f-disp);color:var(--wine)}
+.tl .d{font:500 11px/1 var(--f-en);letter-spacing:.12em;color:var(--muted);margin:8px 0 12px}
+.tl h4{font:600 15.5px/1.4 var(--f-serif);margin:0 0 8px}
+.tl ul{font-size:13px;padding-left:1.1em;margin:0}
+.tl .ms{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px}
+.tl .ms b{display:block;font:500 10.5px/1 var(--f-en);letter-spacing:.14em;color:var(--muted);margin-bottom:5px;text-transform:uppercase}
+.tl .need{margin-top:8px;font-size:12.5px;color:var(--red)}
+
+footer{padding:28px 0 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:400 11px/1.6 var(--f-en);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="strip">
+  <span>KOL REVIEW</span>
+  <nav aria-label="目录"><a href="#s1">01 需求</a><a href="#s2">02 现状流程</a><a href="#s3">03 方案</a><a href="#sc">04 成本</a><a href="#s4">05 需要配合</a><a href="#s5">06 时间线</a><a href="#s6">07 验收</a></nav>
+  <span>Case Study</span>
+</div>
+
+<header class="cover">
+  <div>
+    <div class="logo"><span style="font-family:'Playfair Display SC',serif;font-size:28px;letter-spacing:.12em">DEMO BRAND</span></div>
+    <div class="kicker">Requirement Confirmation</div>
+    <h1>达人审核 AI 助手<br>需求确认</h1>
+    <div class="h1en">KOL Review Assistant</div>
+    <p class="lede">基于市场部提供的《SKILL 诉求登记分析表》、《媒介作业标准 V2.0》、《媒介达人审核标准（补充案例）》、历史提报审核表、达人样本表和审批权责表整理，并对数据获取做了实测。需要你们回复的集中在两处：第 02 节的 4 个问题、第 05 节的规则确认和材料清单。请内部对齐后统一回复。</p>
+  </div>
+  <div>
+    
+    <dl>
+      <div><dt>Prepared for</dt><dd>示例品牌 · 市场部（案例展示）</dd></div>
+      <div><dt>Date</dt><dd class="en">2026-11-29</dd></div>
+      <div><dt>Status</dt><dd>案例展示，品牌及金额、比例等数据已脱敏</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- 01 -->
+<section id="s1">
+  <div class="label">
+    <div class="no">01</div>
+    <h2>需求拆解与判断</h2>
+    <div class="h2en">Requirements</div>
+    <p class="note">引号内是诉求登记表和审核标准里的原话。</p>
+  </div>
+  <div class="body">
+    <h3>四条诉求 <span class="en">What you asked for</span></h3>
+    <div class="req">
+      <article>
+        <div class="id">SK-001 · 每周 · 单次 8 分钟</div>
+        <h4>核验达人报价和账号量级是否匹配</h4>
+        <div class="k">现在的痛点</div>
+        <p><q>目前凭经验判断，没有统一口径。</q>同样粉丝量报价差几倍，账号类型不同价格带也不同，人工比对耗时，结论不稳定。</p>
+        <div class="k">我们的判断</div>
+        <p>规则最清楚（价格档位、CPM / CPE 公式都有），可以做。价格只占不通过原因的一小部分，工具给出偏离度、建议价区间和结论标签（合理 / 偏高 / 偏低 / 建议换人），作为<strong>预警和议价依据</strong>，由人拍板。</p>
+        <span class="verdict fill">能做</span>
+      </article>
+      <article>
+        <div class="id">SK-002 · 每周 · 单次 6 分钟</div>
+        <h4>达人账号内容与评论区初审</h4>
+        <div class="k">现在的痛点</div>
+        <p>交给 AI 要先把内容整理成结构化数据，<q>整理成本比人工浏览还高</q>。</p>
+        <div class="k">我们的判断</div>
+        <p>贴达人链接就能自动拿到笔记、评论和多数达人的粉丝画像，不用人工整理。调性判断带主观成分，AI <strong>列依据、给倾向</strong>，由人拍板。</p>
+        <span class="verdict fill">能做 · 给建议</span>
+      </article>
+      <article>
+        <div class="id">SK-003 · 每周 · 单次 10 分钟</div>
+        <h4>审批单字段核对与权责留痕</h4>
+        <div class="k">现在的痛点</div>
+        <p>漏填不通过原因、建议报价，签错人，<q>人工核对靠记，容易漏</q>。</p>
+        <div class="k">我们的判断</div>
+        <p>这是流程问题。必填校验、按金额自动派审核人、超时提醒，直接配置在飞书表格和审批里，规则写死、结果稳定。</p>
+        <span class="verdict fill">能做 · 流程配置</span>
+      </article>
+      <article>
+        <div class="id">SK-004 · 每周 · 单次 20–30 分钟</div>
+        <h4>发布前限流与违规风险预检</h4>
+        <div class="k">现在的痛点</div>
+        <p>平台不说哪句哪个画面违规；词库靠试错，<q>经验留在个人身上，换人就归零</q>。</p>
+        <div class="k">我们的判断</div>
+        <p>可以按已知红线逐句标风险、给替换写法。但平台规则不公开，<strong>只能降低风险，不能保证不违规</strong>；效果取决于真实违规案例的积累。</p>
+        <span class="verdict fill">能做 · 需要案例</span>
+      </article>
+    </div>
+
+    <h3>文档里另外两条 <span class="en">Also noted</span></h3>
+    <ul>
+      <li><strong>不通过不写原因，标准沉淀不下来。</strong>审核标准原话：历史不通过里过半只写「no」，<q>无法沉淀标准</q>。</li>
+      <li><strong>成本审核容易流于形式。</strong>SOP 原话：<q>执行成本的性价比是审核环节的瓶颈，审核容易流于形式。</q></li>
+    </ul>
+
+    <div class="keyline">
+      <div class="t">我们的建议：做成一条线，不做四个独立工具</div>
+      <p>SK-001 和 SK-002 用的是同一批达人数据，拆开做媒介要录两遍。所以把四条诉求串成一条流程，所有信息落在飞书表格的同一行：贴链接 → 自动取数 → AI 预审 → 提报审批 → 内容预检 → 发布后回填。</p>
+      <p>另外建议加一项诉求里没有的：<strong>审核不通过时必选原因</strong>。没有它，AI 学不到你们真实的筛选标准，规则会一直停在初版。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="s2">
+  <div class="label">
+    <div class="no">02</div>
+    <h2>目前的人工流程</h2>
+    <div class="h2en">Current Workflow</div>
+    <p class="note">根据 SOP 第五章和你们在用的飞书表格表头整理。请确认是否和实际一致。</p>
+  </div>
+  <div class="body">
+    <div class="flow-wrap">
+    <div class="flow" aria-label="流程与诉求位置">
+      <div class="s"><span class="n">1</span>运营意见</div>
+      <div class="s"><span class="n">2</span>锁定产品</div>
+      <div class="s hot"><span class="n">3</span>找人筛人<span class="tag">SK-002</span></div>
+      <div class="s"><span class="n">4</span>建联</div>
+      <div class="s hot"><span class="n">5</span>议价<span class="tag">SK-001</span></div>
+      <div class="s hot"><span class="n">★</span>提报审批<span class="tag">SK-003</span></div>
+      <div class="s"><span class="n">6</span>确认条寄样</div>
+      <div class="s hot"><span class="n">7–8</span>脚本成片<span class="tag">SK-004</span></div>
+      <div class="s"><span class="n">9</span>发布</div>
+      <div class="s hot"><span class="n">10</span>数据结算<span class="tag">SK-004</span></div>
+    </div>
+    </div>
+    <p class="flow-cap">酒红色格子是四条诉求所在的环节。SOP 十步里没有单列「提报审批」，实际存在，这里补上。</p>
+
+    <div class="tbl wide"><table>
+      <thead><tr><th>环节</th><th>谁</th><th>现在怎么做</th><th>记在哪</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1–2</strong> 运营意见、锁定产品</td><td>媒介专员、主管</td><td>和运营确认本期主推和宣发重点，定 SKU（最多 3 个）和卖点</td><td>「目标 &amp; 内容方向」、产品 brief</td></tr>
+        <tr><td><strong>3</strong> 找人、筛人</td><td>媒介专员</td><td>搜竞品标签、看竞品合作博主、刷推荐、老达人推荐；逐个点进主页翻笔记、滑评论，按四道筛查（锚点 → 账号质量 → 方向 → 价格）凭经验判断。报备达人可在蒲公英 / 星图看数据，水下的只能看主页</td><td>提报表新建一行：月份、产品、昵称、博主类型、平台、主页、粉丝量、合作形式、内容方向</td></tr>
+        <tr><td><strong>4</strong> 建联</td><td>媒介专员</td><td>水下私信加微信，报备在后台下单；首条消息确认意向、讲清合规边界、给 2–3 个内容方向</td><td>提报表「状态」：已邀约 / 已拒绝 / 建联成功</td></tr>
+        <tr><td><strong>5</strong> 议价</td><td>媒介专员</td><td>达人先报价，对照档位表砍价</td><td>提报表：平台报价、水下报价</td></tr>
+        <tr><td><strong>★</strong> 提报审批</td><td>媒介 → 平台审核人 → 终审（品牌负责人）</td><td>审核人再翻一遍主页、看报价，写意见。低金额媒介自定；中档金额平台审核人；高金额平台初审 + 品牌负责人终审；重磅新品 / 大型活动头部腰部不论金额由品牌负责人直接终审</td><td>提报表审核意见列：OK / no / no-贵 / X 元内 OK…</td></tr>
+        <tr><td><strong>6</strong> 确认条、寄样</td><td>媒介专员</td><td>微信发确认条，达人回「确认」；旺店通寄样</td><td>博主库：执行价、tag、地址、授权、是否同意二创</td></tr>
+        <tr><td><strong>7–8</strong> 脚本、成片审核</td><td>脚本：媒介主管；成片：平台审核人，阈值以上加品牌负责人</td><td>看合规、调性、卖点，最多退 2 轮；成片再审画面、口播、字幕、标签</td><td>表格里没有记录，推测在微信里沟通</td></tr>
+        <tr><td><strong>9</strong> 发布</td><td>媒介专员</td><td>按约定发布，拿链接截图；24 小时曝光低于粉丝 10% 算限流，改标题封面重发</td><td>KOC 执行表 / 博主库：发布日期、链接</td></tr>
+        <tr><td><strong>10</strong> 数据、结算</td><td>媒介专员</td><td>记 24h、72h 数据，之后定期更新；报备单看蒲公英，水下单找达人要截图；3–4 个工作日付款；好笔记挑出来投流</td><td>KOC 执行表：曝光、阅读、点赞、评论、收藏；「可投放笔记」</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>请确认 <span class="en">Please confirm</span></h3>
+    <div class="tbl"><table>
+      <tbody>
+        <tr><td><span class="q">1</span></td><td>上面的流程和记录位置是否和实际一致？有没有漏掉的环节或表格？</td></tr>
+        <tr><td><span class="q">2</span></td><td><strong>SK-003 审批</strong>是不是就是「议价后、寄样前」这一步的提报审批？诉求里提到的「脚本意见」是否属于后面的内容审核（7–8 步），应该分开？另外，审批按最新审批权责表执行（中档金额由平台审核人内容与成本一并审），诉求表里「内容与成本不得同一人签」我们理解不再适用，对吗？</td></tr>
+        <tr><td><span class="q">3</span></td><td>SK-002 里说的「进深审」，是指进入提报审批吗？</td></tr>
+        <tr><td><span class="q">4</span></td><td>水下笔记发布后的曝光、阅读，现在是不是都找达人要后台截图？</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="s3">
+  <div class="label">
+    <div class="no">03</div>
+    <h2>产品方案</h2>
+    <div class="h2en">Solution Overview</div>
+    <p class="note">一个底座、四个 AI 环节、两条回流。AI 只出建议，每个环节拍板的人不变。</p>
+  </div>
+  <div class="body">
+    <h3>整体框架 <span class="en">Framework</span></h3>
+    <div class="arch" role="img" aria-label="产品框架图：使用环节、AI 环节、人工拍板、回流、底座五层">
+      <div class="arch-inner">
+        <div class="layer"><div class="lab">使用环节<span class="en">Stage</span></div>
+          <div class="lane c4">
+            <div class="box human"><b>找人、筛人</b><small>第 3 步</small></div>
+            <div class="box human"><b>议价、提报审批</b><small>第 5 步 · ★</small></div>
+            <div class="box human"><b>脚本、成片审核</b><small>第 7–8 步</small></div>
+            <div class="box human"><b>发布、复盘</b><small>第 9–10 步</small></div>
+          </div></div>
+        <div class="layer"><div class="lab">AI 环节<span class="en">AI</span></div>
+          <div class="lane c4">
+            <div class="box ai"><b>A 达人数据自动填表</b>贴达人链接，粉丝、互动、画像、笔记、评论等自动填进表格这一行<br><small>对应 SK-002</small></div>
+            <div class="box ai"><b>B 提报前预审</b>先查黑名单，四道筛查逐关给依据，列出合规风险和评论区质量结论；按合作类型对照档位，算 CPM / CPE、偏离度和建议价<br><small>对应 SK-001 / 002</small></div>
+            <div class="box ai"><b>C 内容预检</b>脚本、成片逐句标风险等级（高 / 中 / 低），给替换写法和结论（可发 / 需改 / 不可发）<br><small>对应 SK-004</small></div>
+            <div class="box ai"><b>D 发布数据回填</b>互动自动取；后台截图 AI 读数；限流判定<br><small>对应 SK-004</small></div>
+          </div></div>
+        <div class="arrow">↓ 建议 ↓</div>
+        <div class="layer"><div class="lab">人工拍板<span class="en">Decision</span></div>
+          <div class="lane c4">
+            <div class="box decide"><b>媒介专员</b>建不建联</div>
+            <div class="box decide"><b>平台审核人 / 终审</b>按金额分档审批</div>
+            <div class="box decide"><b>媒介主管 / 平台审核人</b>脚本、成片放不放</div>
+            <div class="box decide"><b>媒介 / 执行统筹</b>复投与淘汰</div>
+          </div></div>
+        <div class="layer"><div class="lab">回流<span class="en">Feedback</span></div>
+          <div class="lane c2">
+            <div class="box loop"><b>不通过必选原因</b>调性 / 价格 / 方向 / 数据 / 其他，回流给预审，越用越贴近你们的标准</div>
+            <div class="box loop"><b>发布数据 + 违规通知</b>回流给内容预检的词库和复投判断</div>
+          </div></div>
+        <div class="layer"><div class="lab">底座<span class="en">Base</span></div>
+          <div class="lane c3">
+            <div class="box base"><b>达人库</b>层级、评级、黑名单、历史合作、最新报价</div>
+            <div class="box base"><b>提报审批表</b>必填校验、按金额派人、状态流转、超时提醒（SK-003）</div>
+            <div class="box base"><b>发布追踪表</b>发布链接、分时点数据、结算状态</div>
+          </div></div>
+      </div>
+    </div>
+    <p class="small muted">底座用飞书多维表格，你们已经在用飞书，不另开发系统。媒介全程只需手填：达人链接、报价等几项议价结果、发布后的后台截图。</p>
+
+    <h3>哪些数据能自动拿到 <span class="en">Data Availability</span></h3>
+    <p class="small">11-28 用真实达人实测（小红书 4 个、抖音 2 个，含水下合作笔记）。「自动抓取」指系统按达人链接自动获取，不用人工截图录入。</p>
+    <div class="legend"><span class="st ok">能自动抓取</span><span class="st part">部分能 / 有条件</span><span class="st hand">只能靠人</span></div>
+    <div class="tbl wide"><table>
+      <thead><tr><th style="width:30%">数据</th><th>用在哪</th><th>自动抓取</th><th style="width:36%">说明</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="4">筛人、议价时</td></tr>
+        <tr><td>粉丝数、获赞收藏、笔记数</td><td>层级判定</td><td><span class="st ok">能</span></td><td></td></tr>
+        <tr><td>近 20 条笔记每条的点赞、收藏、评论、分享、发布时间</td><td>互动率、互动中位数、近 5 条 vs 以前、是否断更</td><td><span class="st ok">能</span></td><td>你们规则里的「近 10 条」「近 5 条」「近 30 天」都从这里算</td></tr>
+        <tr><td>笔记标题、正文、话题标签、封面</td><td>调性、方向、红旗、竞品</td><td><span class="st ok">能</span></td><td></td></tr>
+        <tr><td>视频口播内容</td><td>调性、产品怎么植入</td><td><span class="st ok">能</span></td><td>自动转成文字。纯口播很准；有背景音乐、多人对话时有错字，但能看出讲了什么、产品出现在哪一段</td></tr>
+        <tr><td>评论区原文（前 50 条）</td><td>真实互动 / 羊毛党 / 水军</td><td><span class="st ok">能</span></td><td>含评论内容、点赞数、回复数、时间；每页 10–20 条，前 50 条要翻页（翻页待实测）</td></tr>
+        <tr><td>品类搜索排名（前 30）</td><td>S 级评级、复投</td><td><span class="st ok">能</span></td><td>每页 20 条，前 30 要翻页（翻页待实测）</td></tr>
+        <tr><td>粉丝画像：性别、年龄、地域</td><td>女性 &gt;70%、25–35 岁、一二线</td><td><span class="st part">部分</span></td><td>小红书实测 1.0 万–12.7 万粉都有；抖音实测一个 8700 粉的小号拿不到。未入驻蒲公英的小达人待测</td></tr>
+        <tr><td>曝光 / 阅读 / 播放中位数</td><td>算 CPM</td><td><span class="st part">部分</span></td><td>条件同上</td></tr>
+        <tr><td>商业笔记占比、近 1 个月是否带过竞品</td><td>账号质量</td><td><span class="st part">部分</span></td><td>平台报备的能准确识别；水下合作只能由 AI 从正文、标签推断，软植入可能漏</td></tr>
+        <tr><td>账号负面</td><td>账号质量</td><td><span class="st part">部分</span></td><td>能搜，但关键词匹配噪音大，AI 先筛、人复核</td></tr>
+        <tr><td>平台报价</td><td>价格参考</td><td><span class="st part">部分</span></td><td>只有平台报备价，水下成交价可能低得多（实测有报备价是水下成交价数倍的案例）；抖音报价实测未拿到。仍以达人报给媒介的为准</td></tr>
+        <tr><td>抖音完播率</td><td>账号质量</td><td><span class="st part">部分</span></td><td>只有账号平均值，且小号没有</td></tr>
+        <tr class="human"><td><strong>抖音 5 秒留存</strong></td><td>复投</td><td><span class="st hand">只能靠人</span></td><td>达人后台截图</td></tr>
+        <tr class="grp"><td colspan="4">发布后（24h / 72h，之后定期）</td></tr>
+        <tr><td>点赞、收藏、评论、分享</td><td>效果追踪</td><td><span class="st ok">能</span></td><td>可按时点自动更新</td></tr>
+        <tr><td>抖音单条播放量</td><td>效果追踪</td><td><span class="st ok">能</span></td><td>单条播放是公开数据，用你们的水下合作视频再确认一次</td></tr>
+        <tr class="human"><td><strong>小红书水下笔记的曝光、阅读</strong></td><td>限流判定、CPM 复盘</td><td><span class="st hand">只能靠人</span></td><td>实测全部为 0。只能找达人要创作者后台截图，系统读图入表</td></tr>
+        <tr class="human"><td><strong>抖音单条完播率</strong></td><td>复盘</td><td><span class="st hand">只能靠人</span></td><td>达人后台截图</td></tr>
+        <tr class="human"><td><strong>违规 / 限流通知</strong></td><td>内容预检词库</td><td><span class="st hand">只能靠人</span></td><td>通知发在达人自己的账号上，需达人截图</td></tr>
+        <tr class="human"><td><strong>转化（进店、成交）</strong></td><td>复盘</td><td><span class="st hand">只能靠人</span></td><td>运营提供</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="alarm">
+      <div class="t">任何方式都自动拿不到、只能靠人的 <span class="en">Manual only</span></div>
+      <ol>
+        <li><strong>小红书水下笔记发布后的曝光、阅读</strong>（以及抖音单条完播率、5 秒留存）<span class="how">→ 建议在合作确认条里加一句「发布后 24h / 72h 提供后台数据截图」，系统负责读图入表。</span></li>
+        <li><strong>违规 / 限流通知</strong><span class="how">→ 通知发在达人自己的账号上，需要达人截图转给媒介；这是内容预检词库最重要的来源。</span></li>
+        <li><strong>违规具体命中了哪句话、哪个画面</strong><span class="how">→ 平台不公开，工具也给不出，只能根据已知红线推测。</span></li>
+        <li><strong>水下商业合作的准确识别</strong><span class="how">→ 只能推断，商业笔记占比按推断结果计算，需人复核。</span></li>
+        <li><strong>转化数据</strong><span class="how">→ 运营提供。</span></li>
+      </ol>
+    </div>
+
+    <div class="risk">
+      <div class="t">关于自动抓取的风险</div>
+      <p>自动抓取的数据来自平台公开页面和第三方数据服务，不是平台官方开放接口，存在违反平台用户协议、触发平台风控的风险。产品里<strong>每次使用自动抓取都会弹出风险提示</strong>，需要你们知情并同意后启用。</p>
+    </div>
+
+    <h3>能力边界 <span class="en">Boundaries</span></h3>
+    <div class="bounds">
+      <div><h4>能做</h4><ul><li>贴链接自动抓取达人数据，填进表格</li><li>读截图里的数字（主页截图实测无误读，后台截图第 1 周实测）</li><li>按确认后的规则算价格、CPM、CPE</li><li>四道筛查逐关给倾向和依据</li><li>按已知红线逐句标风险、给替换写法</li></ul></div>
+      <div><h4>只能辅助</h4><ul><li>调性判断：给倾向和依据，由人拍板</li><li>建议价：只供内部议价参考</li><li>抖音小号：数据少，结论可信度低</li></ul></div>
+      <div><h4>不做</h4><ul><li>不预测平台是否判违规、限流</li><li>不替人决定合不合作、发不发、给多少钱</li><li>判据和建议价只给内部看，不外露给达人</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- COST -->
+<section id="sc">
+  <div class="label">
+    <div class="no">04</div>
+    <h2>使用成本</h2>
+    <div class="h2en">Running Cost</div>
+    <p class="note">产品上线后每月持续发生的费用，不含开发费用。按中等规模的月均达人量和发布量估算。实际用量不同，费用按比例变化。</p>
+  </div>
+  <div class="body">
+    <h3>每月费用估算 <span class="en">Monthly Estimate</span></h3>
+    <div class="tbl wide"><table>
+      <thead><tr><th>项目</th><th>怎么计费</th><th>每月估算</th><th style="width:44%">说明</th></tr></thead>
+      <tbody>
+        <tr><td><strong>达人数据接口调用</strong></td><td>按调用次数</td><td class="n">数百元</td><td>小红书每个达人一整套数据（主页、近 20 条笔记、粉丝画像、曝光中位数、评论等）单价在几毛到几元之间，抖音更低；发布后按 3 个时点更新互动。按测试期价格估算，正式价格以服务商为准</td></tr>
+        <tr><td><strong>AI 模型调用</strong></td><td>按用量（token）</td><td class="n">数百元</td><td>预审、内容预检每次约在一元以内（脚本、成片按每篇 3 次算）；截图读数更低。按 Claude 中档模型估算，用更强的模型约翻倍</td></tr>
+        <tr><td><strong>运行环境</strong></td><td>一台常开的电脑，或云服务器</td><td class="n">¥0 至百元内</td><td>定时取数、调接口、写飞书表格需要有地方运行。用现有电脑不额外花钱；云服务器每月几十元起。视频口播转文字在本机运行，不另收费</td></tr>
+        <tr><td><strong>飞书</strong></td><td>二选一</td><td class="n">¥0 或按人数</td><td>免费版自动化每月 200 次（全企业共用），不够用。方案 a：自动化交给程序通过飞书接口完成，免费版可用；方案 b：升级商业专业版，按人数按年付费</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">合计约 <strong>每月数百元</strong>，不含飞书升级、小号、人力和后续维护。</p>
+
+    <h3>其他成本 <span class="en">Other Costs</span></h3>
+    <div class="tbl wide"><table>
+      <thead><tr><th>项目</th><th style="width:70%">说明</th></tr></thead>
+      <tbody>
+        <tr><td><strong>自动抓取用的小号</strong></td><td>小红书、抖音各至少 1 个，建议各备 1 个替补。每个号需要单独的手机号实名注册，新号要先正常使用一段时间才稳定。实测个人号连续读取约 20 条笔记就会弹验证码，被判「账号异常」后要停一天，严重时会被封、需要换号。自动抓取只在其他方式拿不到时兜底，用量小，但换号的手机卡费用和养号时间要算进去</td></tr>
+        <tr><td><strong>蒲公英 / 星图</strong></td><td>用你们现有账号查看达人数据，平台不额外收费（以平台规则为准）；报备合作的平台服务费照旧</td></tr>
+        <tr><td><strong>人力</strong></td><td>规则维护人每月约 2–4 小时（更新价格档位和红线、看校准清单）；媒介补截图（拿不到数据的达人、水下笔记发布后数据）；审核不通过时选原因，每条多点一下</td></tr>
+        <tr><td><strong>后续维护</strong></td><td>平台改版、接口变动会让取数或抓取失效，需要有人修复。交付后的维护方式和费用建议另行约定</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section id="s4">
+  <div class="label">
+    <div class="no">05</div>
+    <h2>需要你们配合</h2>
+    <div class="h2en">What We Need</div>
+    <p class="note">第 1 周开始前给到，时间线才能按期走。</p>
+  </div>
+  <div class="body">
+    <h3>规则确认 <span class="en">Rules</span></h3>
+    <div class="tbl wide"><table>
+      <thead><tr><th>事项</th><th>现在的情况</th><th>为什么要定</th></tr></thead>
+      <tbody>
+        <tr><td><strong>抖音互动率线</strong></td><td>审核标准写合理区间 1–3%，作业标准写 ≥3%</td><td>预审按哪条判</td></tr>
+        <tr><td><strong>互动怎么取</strong></td><td>诉求表写「近 30 天互动中位数」，作业标准写「近 10 条笔记平均互动」</td><td>互动率、CPE 按哪种算</td></tr>
+        <tr><td><strong>限流怎么判</strong></td><td>作业标准写「24h 曝光低于粉丝 10%」，诉求表写「对照该账号近 10 条基准」</td><td>发布后限流判定按哪种；违规和限流分开验收</td></tr>
+        <tr><td><strong>账号质量淘汰标准</strong></td><td>两份文档各列了一套（活人、矩阵号、限流… / 互动率 &lt;1%、商业笔记 &gt;50%、3 个月断更），不矛盾</td><td>我们合并成一张清单，请确认</td></tr>
+        <tr><td><strong>素人单篇上限</strong></td><td>作业标准里写了两个不同的上限；实际放行的素人报价中位数明显高于这两个数</td><td>不调的话，工具会把大量已放行的素人判超价</td></tr>
+        <tr><td><strong>CPM 怎么算</strong></td><td>作业标准按「粉丝 × 0.4」（小红书）估曝光，小红书历史报价九成以上会被判超标；你们执行台账里小红书实际曝光约是粉丝的 2 倍</td><td>建议改用达人实际曝光中位数算；或尾部账号只看价格档位</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>测试账号 <span class="en">Accounts for Testing</span></h3>
+    <div class="tbl wide"><table>
+      <thead><tr><th>账号</th><th>用来测什么</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><strong>蒲公英账号</strong></td><td>所在品类能否合作；博主详情页哪些字段可看、是否收费；能否批量导出达人数据</td><td>可以你们登录、我们远程看，或开子账号</td></tr>
+        <tr><td><strong>星图账号</strong></td><td>1–5 万粉达人有没有数据和报价</td><td>同上</td></tr>
+        <tr><td><strong>小红书、抖音小号各 1 个</strong></td><td>自动抓取兜底测试</td><td>请用非主力账号，可能被平台限制，<strong>不要用工作主号</strong></td></tr>
+        <tr><td><strong>飞书测试空间</strong></td><td>搭达人库、提报审批表、发布追踪表，配审批流</td><td>请告诉我们飞书版本。免费版自动化全企业每月 200 次；每条提报、发布要触发多次自动化，按当前提报和发布量估算会超出，不够用，可能需要升级或调整方案</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>样本与材料 <span class="en">Samples</span></h3>
+    <ul>
+      <li><strong>真实违规 / 限流通知截图 10–20 条</strong>，最好附对应的脚本或笔记。现在只有 7 条通用踩雷规则，这是内容预检的关键材料。</li>
+      <li><strong>验收用达人 20 个</strong>（通过、不通过各约一半），附终审结论和原因。样本表里已有的可以直接用，8 条只写「no」的请补原因。</li>
+      <li><strong>样本表里的后台截图原图</strong>，并说明截的是合作前还是发布后的数据（嵌在表格里的图读不到）。</li>
+    </ul>
+
+    <h3>协作约定 <span class="en">Agreements</span></h3>
+    <ul>
+      <li>同意启用自动抓取，并知晓第 03 节所述风险。</li>
+      <li>终审认可「不通过必选原因」，这是工作习惯上最大的变化。</li>
+      <li>指定一位规则维护人（价格档位、平台红线变了由谁更新）。</li>
+      <li>确认使用者和使用位置（媒介专员在飞书里使用，还是其他 AI 工具）。</li>
+      <li>合作确认条里加上「发布后提供后台数据截图」。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 05 -->
+<section id="s5">
+  <div class="label">
+    <div class="no">06</div>
+    <h2>推荐时间线</h2>
+    <div class="h2en">Timeline</div>
+    <p class="note">4 周，不分期，全部模块一次交付。以 12-07（周一）开工为例；第 05 节材料晚到，整体顺延。</p>
+  </div>
+  <div class="body">
+    <div class="tl">
+      <div>
+        <div class="w">W1</div><div class="d">12.07 – 12.11</div>
+        <h4>规则定稿、底座搭建</h4>
+        <ul><li>规则确认书（档位、红线、四道筛查）</li><li>用测试账号实测取数</li><li>搭达人库、提报审批表、发布追踪表</li><li>审批流：必填、按金额派人、必选原因</li></ul>
+        <div class="ms"><b>Milestone</b>规则确认书签字；表格可录入、审批可流转</div>
+        <div class="need">需要：第 05 节规则确认、账号、飞书空间</div>
+      </div>
+      <div>
+        <div class="w">W2</div><div class="d">12.14 – 12.18</div>
+        <h4>自动填表与预审</h4>
+        <ul><li>贴链接，达人数据自动填进表格</li><li>四道筛查预审，逐关给依据</li><li>价格关：档位、CPM、建议价区间</li><li>用 20 个验收样本内测</li></ul>
+        <div class="ms"><b>Milestone</b>贴链接 → 数据自动填表 + 预审建议，一起带入提报审批</div>
+        <div class="need">需要：20 个验收样本</div>
+      </div>
+      <div>
+        <div class="w">W3</div><div class="d">12.21 – 12.25</div>
+        <h4>内容预检与回填</h4>
+        <ul><li>脚本、成片逐句风险预检</li><li>发布数据自动更新 + 截图读数</li><li>限流判定</li><li>不通过原因、违规通知回流</li></ul>
+        <div class="ms"><b>Milestone</b>从贴链接到发布复盘全流程打通</div>
+        <div class="need">需要：违规通知截图</div>
+      </div>
+      <div>
+        <div class="w">W4</div><div class="d">12.28 – 12.31</div>
+        <h4>试运行与验收</h4>
+        <ul><li>媒介用真实达人试跑一周</li><li>按问题调整规则和提示</li><li>按第 07 节逐项验收</li><li>使用说明 + 一次培训</li></ul>
+        <div class="ms"><b>Milestone</b>验收签字，正式交付</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="s6">
+  <div class="label">
+    <div class="no">07</div>
+    <h2>验收标准</h2>
+    <div class="h2en">Acceptance</div>
+    <p class="note">规则以第 1 周签字的规则确认书为准；之后改档位、改红线按新需求处理。</p>
+  </div>
+  <div class="body">
+    <div class="tbl wide"><table>
+      <thead><tr><th>模块</th><th>怎么验</th><th>通过标准</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A 达人数据自动填表</strong></td><td>20 个达人链接（小红书 15、抖音 5）</td><td>第 03 节标「能」的字段填充率 ≥ 90%；抽查与平台页面一致（粉丝数误差 ≤ 1%）；每个字段标注来源和取数日期</td></tr>
+        <tr><td><strong>B 预审 · 价格</strong></td><td>样本表 + 历史提报表中结论明确的记录</td><td>档位、CPM / CPE、偏离度计算 100% 符合规则确认书（抽查 20 条）。与终审历史结论的一致率会测并写进验收报告，作参考，不作通过门槛</td></tr>
+        <tr><td><strong>B 预审 · 调性与账号质量</strong></td><td>20 个已知结论的达人，盲测</td><td>每条结论都写明依据：用了哪条规则、看了哪个数据，审核人能逐条核对。和终审结论对不上的，逐条列出原因写进验收报告，用于调整规则；调性有主观成分，一致与否不作通过门槛</td></tr>
+        <tr><td><strong>提报审批（SK-003）</strong></td><td>测试单覆盖 4 档审批路径 × 2 个平台</td><td>诉求表列出的必填项全部拦截、按金额派审核人、不通过必选原因，全部 100% 正确。由「事后核对审批单」改为「录入时拦截」，历史审批单不再回测</td></tr>
+        <tr><td><strong>C 内容预检</strong></td><td>你们提供的违规案例 + 踩雷规则组成测试集，第 1 周双方确认</td><td>文字类明确已知红线（基于需求方提供信息）命中率 ≥ 90%；画面和暗示类逐条给出风险提示和替换建议，不设命中率。每条风险都给替换写法。不承诺平台最终判定</td></tr>
+        <tr><td><strong>D 发布数据回填</strong></td><td>20 张达人后台截图 + 10 条已发布笔记</td><td>截图读数准确率 ≥ 95%；互动数据按 24h / 72h 及之后定期自动更新；限流按规则确认书的口径正确触发</td></tr>
+        <tr><td><strong>持续学习与知识沉淀</strong></td><td>第 3–4 周现场演示 + 试运行记录</td><td>① 审核不通过选的原因、违规 / 限流通知和对应内容，自动存进案例库，能按达人、原因、红线类型查到；词库每条带验证状态（已验证触发 / 已验证通过 / 待验证）和来源记录；② 新录入一条违规案例或调整一条规则后，下一次预审 / 预检直接生效，现场演示同类内容能被标出；③ 规则、红线词和案例由你们的维护人在飞书表格里直接增改，不需要我们改程序；④ 能随时生成校准清单：AI 建议和终审结论对不上的记录，以及建议调整的规则</td></tr>
+        <tr><td><strong>自动抓取提示</strong></td><td>全流程检查</td><td>每次使用自动抓取都弹出风险提示</td></tr>
+        <tr><td><strong>试运行</strong></td><td>第 4 周真实使用</td><td>媒介用 ≥ 10 个真实达人跑完全流程，无阻断性问题</td></tr>
+      </tbody>
+    </table></div>
+    <div class="risk">
+      <div class="t">验收环境</div>
+      <p>以上验收结果基于 Claude 模型测得。换用其他模型，整套流程照常可用，但 AI 判断结果的准确度无法保证同等效果。</p>
+    </div>
+  </div>
+</section>
+
+<footer><span>Case Study · KOL Review Assistant</span><span>Case study · 2026-11-29</span></footer>
+</div>
+</body>
+</html>
